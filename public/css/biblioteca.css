@@ -1,0 +1,586 @@
+/* ================================================================
+   BIBLIOTECA DIGITAL – CSS Principal
+   Paleta: Marrón (#5D4037), Naranja (#FF5722), Gris (#F5F5F5)
+   Tipografía: Playfair Display (headings) + Nunito Sans (body)
+   Diseño responsivo + Light/Dark mode + Accesibilidad WCAG 2.1 AA
+   DAWeb 2026-10 · UPB Bucaramanga
+================================================================ */
+
+/* ── CSS Custom Properties ─────────────────────────────────── */
+:root {
+  --color-primary:      #5D4037;
+  --color-primary-dark: #3E2723;
+  --color-primary-light:#795548;
+  --color-secondary:    #F5F5F5;
+  --color-accent:       #FF5722;
+  --color-accent-light: #FF8A65;
+  --color-text:         #212121;
+  --color-text-muted:   #757575;
+  --color-bg:           #FFFFFF;
+  --color-bg-alt:       #FAF7F4;
+  --color-border:       #E0D0C8;
+  --color-surface:      #FFFFFF;
+  --color-card-bg:      #FFFFFF;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Nunito Sans', system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 2px 8px rgba(93,64,55,.12);
+  --shadow-md: 0 4px 16px rgba(93,64,55,.18);
+  --shadow-lg: 0 8px 32px rgba(93,64,55,.22);
+
+  --transition: 0.2s ease;
+}
+
+/* ── Dark Mode Overrides ────────────────────────────────────── */
+[data-bs-theme="dark"] {
+  --color-primary:      #8D6E63;
+  --color-primary-dark: #5D4037;
+  --color-primary-light:#A1887F;
+  --color-secondary:    #2C2C2C;
+  --color-accent:       #FF8A65;
+  --color-accent-light: #FFAB91;
+  --color-text:         #F5F0ED;
+  --color-text-muted:   #BCAAA4;
+  --color-bg:           #1A1614;
+  --color-bg-alt:       #221E1C;
+  --color-border:       #3E3028;
+  --color-surface:      #2A2220;
+  --color-card-bg:      #2A2220;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.35);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.45);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,.55);
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+#app-main {
+  flex: 1;
+  background: var(--color-bg);
+}
+
+/* ── Typography ─────────────────────────────────────────────── */
+.font-display,
+h1, h2, h3, .h1, .h2, .h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ── Skip Link (Accessibility) ──────────────────────────────── */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 10000;
+  background: var(--color-accent);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ── Navbar ─────────────────────────────────────────────────── */
+.navbar {
+  background: var(--color-primary) !important;
+  box-shadow: var(--shadow-md);
+  padding: 0.6rem 0;
+}
+
+.navbar-brand {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #fff !important;
+  text-decoration: none;
+}
+
+.nav-link {
+  color: rgba(255,255,255,0.85) !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.75rem !important;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition), color var(--transition);
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: #fff !important;
+  background: rgba(255,255,255,0.15);
+  outline: none;
+}
+
+.nav-link.active {
+  color: #fff !important;
+  background: rgba(255,255,255,0.2);
+}
+
+/* User avatar */
+.user-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--color-accent);
+  color: #fff;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.dropdown-menu {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+.dropdown-item { color: var(--color-text); }
+.dropdown-item:hover { background: var(--color-secondary); }
+
+/* ── Auth Pages ─────────────────────────────────────────────── */
+.auth-wrapper { background: var(--color-bg); }
+
+.auth-card {
+  border-radius: var(--radius-lg) !important;
+  overflow: hidden;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.auth-card .card-header {
+  background: var(--color-primary) !important;
+  border: none;
+}
+
+.auth-card .card-body { background: var(--color-card-bg); }
+.auth-card .card-footer { background: var(--color-bg-alt); border-top: 1px solid var(--color-border); }
+
+.form-control,
+.form-select {
+  background: var(--color-bg);
+  border-color: var(--color-border);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(93,64,55,.25);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ── Search Panel ───────────────────────────────────────────── */
+.search-panel {
+  background: var(--color-card-bg) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* ── Book Cards ─────────────────────────────────────────────── */
+.libro-card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  transition: transform var(--transition), box-shadow var(--transition);
+  position: relative;
+  overflow: visible;
+}
+
+.libro-card:hover,
+.libro-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.libro-card:focus {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Book cover illustration area */
+.libro-cover {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 60%, var(--color-primary-light) 100%);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.libro-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 8px,
+    rgba(255,255,255,.04) 8px,
+    rgba(255,255,255,.04) 16px
+  );
+}
+
+.libro-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.3));
+}
+
+.libro-genre-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.75);
+  position: relative;
+  z-index: 1;
+}
+
+.libro-titulo {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.3;
+  margin-bottom: 0.25rem;
+}
+
+.libro-autor {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.libro-sinopsis {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* Badge container – for Decorator pattern badges */
+.card-badge-container {
+  position: absolute;
+  top: -8px;
+  left: 10px;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.libro-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+  white-space: nowrap;
+}
+
+.badge-new { background: #2E7D32 !important; }
+.badge-last { background: #F57C00 !important; color: #fff !important; }
+
+/* ── Book Detail Modal ──────────────────────────────────────── */
+.modal-content {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.modal-header { border-bottom: none; }
+.modal-footer { border-top: 1px solid var(--color-border); background: var(--color-bg-alt); }
+
+.libro-cover-large {
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+
+/* ── Tables ─────────────────────────────────────────────────── */
+.table {
+  color: var(--color-text);
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: rgba(93,64,55,.06);
+}
+
+.table-dark {
+  background: var(--color-primary) !important;
+  --bs-table-bg: var(--color-primary);
+  --bs-table-color: #fff;
+}
+
+.table-responsive {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+/* ── Cards (generic) ────────────────────────────────────────── */
+.card {
+  background: var(--color-card-bg);
+  border-color: var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.card-header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.btn-primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition), transform 0.1s;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active { transform: translateY(0); }
+
+.btn-success { font-weight: 600; border-radius: var(--radius-sm); }
+.btn-warning { font-weight: 600; border-radius: var(--radius-sm); }
+.btn-danger  { font-weight: 600; border-radius: var(--radius-sm); }
+
+/* Focus visible for keyboard users */
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.nav-link:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ── Nav Tabs ───────────────────────────────────────────────── */
+.nav-tabs {
+  border-bottom: 2px solid var(--color-border);
+}
+
+.nav-tabs .nav-link {
+  color: var(--color-text-muted) !important;
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  font-weight: 600;
+  padding: 0.6rem 1rem !important;
+  background: none;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--color-primary) !important;
+  background: none;
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--color-primary) !important;
+  background: none !important;
+  border-bottom-color: var(--color-accent) !important;
+}
+
+/* ── Badges ──────────────────────────────────────────────────── */
+.badge {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* ── Pagination ─────────────────────────────────────────────── */
+.btn-outline-primary {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.btn-outline-primary:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* ── Footer ──────────────────────────────────────────────────── */
+.app-footer {
+  background: var(--color-bg-alt);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8rem;
+}
+
+/* ── Alerts ──────────────────────────────────────────────────── */
+.alert {
+  border-radius: var(--radius-md);
+  border: none;
+  font-weight: 500;
+}
+
+/* ── Spinner ─────────────────────────────────────────────────── */
+.spinner-border { color: var(--color-accent) !important; }
+
+/* ── Scrollbar (WebKit) ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-bg-alt); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary-light); }
+
+/* ── Code elements ───────────────────────────────────────────── */
+code {
+  font-size: 0.85em;
+  color: var(--color-accent);
+  background: rgba(255,87,34,.1);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+
+/* ── Responsive Utilities ────────────────────────────────────── */
+.min-vh-80 { min-height: 80vh; }
+
+/* ── Catalog Section ─────────────────────────────────────────── */
+.catalogo-section { background: var(--color-bg); }
+
+/* ── List Group ──────────────────────────────────────────────── */
+.list-group-item {
+  background: var(--color-card-bg);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+/* ── Form Labels ─────────────────────────────────────────────── */
+.form-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  margin-bottom: 0.3rem;
+}
+
+/* ── Popularity table special row ───────────────────────────── */
+tbody tr:first-child td:first-child {
+  font-size: 1.1rem;
+}
+
+/* ── Accessibility: High contrast focus ring ─────────────────── */
+@media (prefers-contrast: high) {
+  :focus { outline: 3px solid #000 !important; }
+  [data-bs-theme="dark"] :focus { outline: 3px solid #fff !important; }
+}
+
+/* ── Reduced Motion ──────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .libro-card:hover { transform: none; }
+}
+
+/* ── Mobile Adjustments ──────────────────────────────────────── */
+@media (max-width: 576px) {
+  .navbar-brand span { font-size: 1.1rem; }
+  .libro-cover { min-height: 70px; padding: 1rem; }
+  .libro-icon { font-size: 2rem; }
+  .catalogo-section { padding: 1rem 0; }
+  .search-panel .card-body { padding: 1rem; }
+}
+
+/* ── Print ───────────────────────────────────────────────────── */
+@media print {
+  .navbar, .app-footer, #btn-theme, #btn-lang { display: none !important; }
+  body { color: #000; background: #fff; }
+  .libro-card { border: 1px solid #ccc !important; break-inside: avoid; }
+}
+
+/* ── Profile page ────────────────────────────────────────────── */
+.perfil-avatar {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 900;
+  font-family: var(--font-display);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-card { border-radius: var(--radius-md) !important; transition: transform var(--transition); }
+.stat-card:hover { transform: translateY(-2px); }
+.stat-number { font-family: var(--font-display); font-size: 2rem; font-weight: 900; line-height: 1; }
+.stat-label  { font-size: 0.75rem; font-weight: 600; color: var(--color-text-muted); margin-top: 4px; }
+
+/* ── Empty states ────────────────────────────────────────────── */
+.empty-state .empty-icon { font-size: 3.5rem; line-height: 1; }
+
+/* ── Table thead dark uses primary ──────────────────────────── */
+thead { background: var(--color-primary); }
+thead th { color: #fff !important; font-weight: 600; border: none !important; padding: 0.75rem 1rem; }
+
+/* ── Small user avatar in navbar ─────────────────────────────── */
+.user-avatar-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: var(--color-accent);
+  color: #fff;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}

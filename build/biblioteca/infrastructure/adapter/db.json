@@ -1,0 +1,156 @@
+{
+  "libros": [
+    {
+      "id": "libro-001",
+      "titulo": "Cien años de soledad",
+      "autor": "Gabriel García Márquez",
+      "isbn": "978-0-06-088328-7",
+      "genero": "FICCION",
+      "sinopsis": "La saga épica de la familia Buendía a lo largo de siete generaciones en el pueblo ficticio de Macondo.",
+      "ejemplares": [
+        { "id": "ej-001", "codigoBarras": "COD-001" },
+        { "id": "ej-002", "codigoBarras": "COD-002" }
+      ]
+    },
+    {
+      "id": "libro-002",
+      "titulo": "Clean Code",
+      "autor": "Robert C. Martin",
+      "isbn": "978-0-13-235088-4",
+      "genero": "TECNOLOGIA",
+      "sinopsis": "Guía de principios, patrones y prácticas para escribir código limpio y mantenible.",
+      "ejemplares": [
+        { "id": "ej-003", "codigoBarras": "COD-003" },
+        { "id": "ej-004", "codigoBarras": "COD-004" }
+      ]
+    },
+    {
+      "id": "libro-003",
+      "titulo": "El principito",
+      "autor": "Antoine de Saint-Exupéry",
+      "isbn": "978-84-665-0920-2",
+      "genero": "FICCION",
+      "sinopsis": "Un clásico de la literatura universal sobre la amistad, el amor y la pérdida.",
+      "ejemplares": [
+        { "id": "ej-005", "codigoBarras": "COD-005" }
+      ]
+    },
+    {
+      "id": "libro-004",
+      "titulo": "Design Patterns",
+      "autor": "Gang of Four",
+      "isbn": "978-0-20-163361-5",
+      "genero": "TECNOLOGIA",
+      "sinopsis": "Patrones de diseño reutilizables en software orientado a objetos.",
+      "ejemplares": [
+        { "id": "ej-006", "codigoBarras": "COD-006" }
+      ]
+    },
+    {
+      "id": "libro-005",
+      "titulo": "Don Quijote de la Mancha",
+      "autor": "Miguel de Cervantes",
+      "isbn": "978-84-376-0494-7",
+      "genero": "CLASICO",
+      "sinopsis": "Las aventuras del ingenioso hidalgo Don Quijote y su fiel escudero Sancho Panza.",
+      "ejemplares": [
+        { "id": "ej-007", "codigoBarras": "COD-007" }
+      ]
+    },
+    {
+      "id": "libro-006",
+      "titulo": "The Pragmatic Programmer",
+      "autor": "Andrew Hunt",
+      "isbn": "978-0-13-595705-9",
+      "genero": "TECNOLOGIA",
+      "sinopsis": "Consejos prácticos para convertirse en un programador más eficiente y efectivo.",
+      "ejemplares": [
+        { "id": "ej-008", "codigoBarras": "COD-008" }
+      ]
+    }
+  ],
+  "miembros": [
+    {
+      "id": "miembro-001",
+      "nombre": "Ana García",
+      "email": "ana@biblioteca.upb.edu.co",
+      "password": "clave123",
+      "tipo": "ESTUDIANTE",
+      "estado": "activo",
+      "multaPendiente": false
+    },
+    {
+      "id": "miembro-002",
+      "nombre": "Carlos Rodríguez",
+      "email": "carlos.r@biblioteca.upb.edu.co",
+      "password": "clave123",
+      "tipo": "ESTUDIANTE",
+      "estado": "activo",
+      "multaPendiente": false
+    },
+    {
+      "id": "miembro-003",
+      "nombre": "Laura Martínez",
+      "email": "laura@biblioteca.upb.edu.co",
+      "password": "clave123",
+      "tipo": "DOCENTE",
+      "estado": "bloqueado",
+      "multaPendiente": true
+    },
+    {
+      "id": "miembro-004",
+      "nombre": "Pedro Sánchez",
+      "email": "pedro@biblioteca.upb.edu.co",
+      "password": "clave123",
+      "tipo": "ESTUDIANTE",
+      "estado": "activo",
+      "multaPendiente": false
+    }
+  ],
+  "bibliotecarios": [
+    {
+      "id": "bib-001",
+      "nombre": "Carlos Bibliotecario",
+      "email": "carlos@biblioteca.edu",
+      "password": "bib123",
+      "turno": "MAÑANA"
+    },
+    {
+      "id": "bib-002",
+      "nombre": "Ana Bibliotecaria",
+      "email": "ana@biblioteca.edu",
+      "password": "bib456",
+      "turno": "TARDE"
+    }
+  ],
+  "politica": {
+    "id": "politica-001",
+    "duracionDias": 14,
+    "multaPorDia": 500,
+    "maxPrestamos": 3,
+    "activa": true
+  },
+  "prestamos_seed": [
+    {
+      "id": "prestamo-seed-001",
+      "miembroId": "miembro-003",
+      "ejemplarId": "ej-003",
+      "bibliotecarioId": "bib-001",
+      "fechaSolicitud": "2025-03-01T10:00:00.000Z",
+      "fechaRetiro":    "2025-03-02T10:00:00.000Z",
+      "fechaDevEstimada":"2025-03-16T10:00:00.000Z",
+      "fechaDevReal":   "2025-04-10T10:00:00.000Z",
+      "estado": "DEVUELTO"
+    }
+  ],
+  "multas_seed": [
+    {
+      "id": "multa-seed-001",
+      "prestamoId": "prestamo-seed-001",
+      "miembroId": "miembro-003",
+      "monto": 12500,
+      "diasRetraso": 25,
+      "estado": "PENDIENTE"
+    }
+  ]
+}

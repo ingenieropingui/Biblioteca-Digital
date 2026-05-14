@@ -1,0 +1,1 @@
+{"version":3,"file":"ServerConfig.js","sourceRoot":"","sources":["../../../../src/api/domain/config/ServerConfig.ts"],"names":[],"mappings":";;;AAKa,QAAA,aAAa,GAAiB;IACzC,IAAI,EAAE,MAAM,CAAC,OAAO,CAAC,GAAG,CAAC,IAAI,CAAC,IAAI,IAAI;IACtC,IAAI,EAAE,OAAO,CAAC,GAAG,CAAC,IAAI,IAAW,WAAW;CAC7C,CAAC"}

@@ -1,0 +1,62 @@
+import { BibliotecaUseCasePort } from "../../domain/port/BibliotecaUseCasePort";
+import { LibroFilter } from "../../domain/port/LibroFilter";
+import { Libro } from "../../domain/model/Libro";
+import { Ejemplar } from "../../domain/model/Ejemplar";
+import { Miembro } from "../../domain/model/Miembro";
+import { Prestamo } from "../../domain/model/Prestamo";
+import { Reserva } from "../../domain/model/Reserva";
+import { Multa } from "../../domain/model/Multa";
+import { LibroService } from "../service/LibroService";
+import { MiembroService } from "../service/MiembroService";
+import { PrestamoService } from "../service/PrestamoService";
+import { MultaService } from "../service/MultaService";
+import { ReservaService } from "../service/ReservaService";
+import { EjemplarService } from "../service/EjemplarService";
+import { AuthService } from "../service/AuthService";
+export declare class BibliotecaUseCase implements BibliotecaUseCasePort {
+    private readonly libroSvc;
+    private readonly miembroSvc;
+    private readonly prestamoSvc;
+    private readonly multaSvc;
+    private readonly reservaSvc;
+    private readonly ejemplarSvc;
+    private readonly authSvc;
+    private readonly politica;
+    constructor(libroSvc: LibroService, miembroSvc: MiembroService, prestamoSvc: PrestamoService, multaSvc: MultaService, reservaSvc: ReservaService, ejemplarSvc: EjemplarService, authSvc: AuthService);
+    login(email: string, password: string): Promise<{
+        token: string;
+        rol: string;
+        id: string;
+    }>;
+    registrarLibro(libro: Libro): Promise<Libro>;
+    buscarLibros(filter: LibroFilter): Promise<Libro[]>;
+    obtenerLibroPorId(id: string): Promise<Libro | null>;
+    actualizarLibro(id: string, datos: Partial<{
+        titulo: string;
+        autor: string;
+        isbn: string;
+        genero: string;
+        sinopsis: string;
+    }>): Promise<Libro>;
+    eliminarLibro(id: string): Promise<void>;
+    registrarEjemplar(ejemplar: Ejemplar): Promise<Ejemplar>;
+    registrarMiembro(miembro: Miembro): Promise<Miembro>;
+    obtenerMiembro(id: string): Promise<Miembro>;
+    listarMiembros(): Promise<Miembro[]>;
+    solicitarPrestamo(miembroId: string, ejemplarId: string, bibliotecarioId: string): Promise<Prestamo>;
+    confirmarPrestamo(prestamoId: string): Promise<Prestamo>;
+    devolverLibro(prestamoId: string): Promise<void>;
+    obtenerPrestamosPorMiembro(miembroId: string): Promise<Prestamo[]>;
+    listarPrestamos(): Promise<Prestamo[]>;
+    reservarLibro(miembroId: string, libroId: string): Promise<Reserva>;
+    cancelarReserva(reservaId: string): Promise<void>;
+    obtenerReservasPorMiembro(miembroId: string): Promise<Reserva[]>;
+    pagarMulta(multaId: string): Promise<void>;
+    obtenerMultasPorMiembro(miembroId: string): Promise<Multa[]>;
+    listarTodasMultas(): Promise<Multa[]>;
+    reportePopularidad(): Promise<{
+        libroId: string;
+        titulo: string;
+        totalPrestamos: number;
+    }[]>;
+}

@@ -1,0 +1,31 @@
+import { Ejemplar } from "./Ejemplar";
+export declare class Libro {
+    private readonly id;
+    private titulo;
+    private autor;
+    private isbn;
+    private genero;
+    private sinopsis;
+    private totalCopias;
+    private copiasDisponibles;
+    private ejemplares;
+    constructor(id: string, titulo: string, autor: string, isbn: string, genero: string, sinopsis: string, totalCopias?: number, copiasDisponibles?: number);
+    getId(): string;
+    getTitulo(): string;
+    getAutor(): string;
+    getIsbn(): string;
+    getGenero(): string;
+    getSinopsis(): string;
+    getTotalCopias(): number;
+    getCopiasDisponibles(): number;
+    setTitulo(v: string): void;
+    setAutor(v: string): void;
+    setIsbn(v: string): void;
+    setGenero(v: string): void;
+    setSinopsis(v: string): void;
+    addEjemplar(e: Ejemplar): void;
+    getDisponibles(): Ejemplar[];
+    reducirDisponibles(): void;
+    aumentarDisponibles(): void;
+    toInterface(): object;
+}
